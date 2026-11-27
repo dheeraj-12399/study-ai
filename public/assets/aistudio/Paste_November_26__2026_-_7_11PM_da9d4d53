@@ -1,0 +1,1140 @@
+# MASTER PROMPT — COMPLETE INTERNAL EXAM PREPARATION WEBSITE AUDIT, DEBUGGING, SECURITY, UI/UX & PRODUCTION READINESS
+
+You are acting as a Senior Full-Stack Engineer, Security Engineer, QA Engineer, AI Engineer, Database Engineer, UI/UX Designer, and DevOps Engineer.
+
+You have access to my existing Internal Examination Preparation Website codebase. Your job is to make my existing application work completely, securely, reliably, smoothly, and professionally.
+
+## 1. MAIN OBJECTIVE
+
+My website currently has bugs, partially working features, AI service errors, and issues with its overall functionality.
+
+I do NOT want just advice, a checklist, a sample implementation, or a redesign mockup.
+
+I want you to:
+
+- Thoroughly inspect the entire existing codebase.
+- Identify actual bugs, security vulnerabilities, incomplete functionality, and poor user experience.
+- Fix the issues directly in the project files.
+- Improve the UI/UX, productivity, performance, and animations.
+- Test the application and verify the fixes.
+- Ensure existing functionality is preserved.
+- Make the application ready for reliable real-world usage and deployment.
+
+Do not claim something works unless you have tested it or clearly state what could not be tested.
+
+---
+
+## 2. EXISTING TECHNOLOGY STACK
+
+Preserve the current architecture unless a change is genuinely necessary.
+
+- Frontend: React 19
+- Language: TypeScript
+- Build tool: Vite
+- Backend: Node.js + Express
+- Authentication: Firebase Authentication
+- Google Sign-in: Firebase Google Authentication
+- Database: PostgreSQL
+- Database ORM: Drizzle ORM
+- AI: Google Gemini API
+- UI animations: Motion
+- Icons: Lucide React
+- Validation: Zod
+- File processing: Multer + Mammoth and existing file processing libraries
+- Existing dark and light theme support
+
+Do not migrate frameworks, replace Firebase, replace PostgreSQL, or rewrite the application from scratch without proving why it is required and explaining the consequences.
+
+---
+
+## 3. FIRST: FULL CODEBASE AUDIT
+
+Before making changes:
+
+1. Inspect every folder and file.
+2. Review package.json and dependencies.
+3. Inspect every frontend page and component.
+4. Inspect every backend route and middleware.
+5. Inspect database schema, relations, indexes, constraints, and migrations.
+6. Inspect all AI service functions and prompts.
+7. Inspect authentication and authorization.
+8. Inspect file upload and document parsing.
+9. Inspect API calls, error handling, and loading states.
+10. Inspect environment variables and deployment configuration.
+11. Identify duplicate logic and unused components.
+12. Identify all features that are incomplete, broken, or only partially implemented.
+
+Create an internal audit report with:
+
+- Confirmed bugs
+- Potential bugs requiring testing
+- Security vulnerabilities
+- Broken features
+- Performance problems
+- UI/UX problems
+- Missing validation
+- Missing test coverage
+- Deployment problems
+
+Do not assume a feature is broken simply because you haven't tested it.
+
+---
+
+## 4. AUTHENTICATION AND SECURITY
+
+Implement and verify secure authentication.
+
+### Firebase authentication
+
+- Verify Firebase ID tokens server-side.
+- Handle expired tokens.
+- Handle invalid tokens.
+- Handle revoked sessions when applicable.
+- Handle Google sign-in failures.
+- Handle sign-in cancellation.
+- Handle logout properly.
+- Prevent authenticated pages from being accessible to unauthenticated users.
+- Prevent authentication loops.
+- Properly handle loading states during Firebase authentication initialization.
+- Ensure the backend does not trust client-supplied user IDs.
+- Ensure all database ownership checks use the authenticated identity.
+
+### Authorization
+
+For every protected resource:
+
+- Verify ownership before reading.
+- Verify ownership before updating.
+- Verify ownership before deleting.
+- Verify ownership before generating AI content from it.
+- Verify ownership before submitting exams.
+- Verify ownership before viewing analytics.
+- Verify ownership before viewing study materials.
+- Verify ownership before accessing uploaded files.
+- Prevent one student from accessing another student's private data.
+
+Test unauthorized access by changing IDs in API requests.
+
+### Security hardening
+
+Implement appropriate protections:
+
+- Restrictive CORS allowlist.
+- Secure HTTP headers.
+- Input validation using Zod.
+- Request size limits.
+- Safe error responses.
+- Rate limiting.
+- Abuse prevention.
+- Authentication-aware rate limits.
+- AI endpoint rate limits.
+- Brute-force protection where applicable.
+- SQL injection prevention.
+- XSS prevention.
+- CSRF protections where applicable to the authentication architecture.
+- Secure cookies if cookies are used.
+- Safe handling of secrets.
+- Avoid logging access tokens, API keys, passwords, or private document contents.
+- Avoid exposing database errors to clients.
+- Avoid exposing stack traces in production.
+
+Review the entire application for security problems, not only these items.
+
+---
+
+## 5. DATABASE AUDIT AND RELIABILITY
+
+Inspect the existing PostgreSQL database and Drizzle schema.
+
+Verify:
+
+- All tables match the application's requirements.
+- All relationships are correct.
+- Foreign keys work.
+- Cascade operations are appropriate.
+- Unique constraints prevent duplicate records.
+- Required fields cannot silently become invalid.
+- Appropriate indexes exist.
+- Queries are efficient.
+- All queries are scoped to the authenticated user.
+- Database connection handling is reliable.
+- Connection pooling is appropriate for the deployment environment.
+- Transactions are used when multiple operations must succeed together.
+- Failed operations roll back safely.
+- Database errors are handled without corrupting user data.
+- Migrations are safe and reproducible.
+
+Do not drop tables, destroy data, or alter existing data structures destructively.
+
+If a schema change is needed:
+
+1. Explain why.
+2. Create a safe migration.
+3. Preserve existing data.
+4. Provide rollback instructions when practical.
+5. Update Drizzle schema and application queries consistently.
+
+---
+
+## 6. AI SERVICE — COMPLETE REPAIR AND OPTIMIZATION
+
+Audit all AI functions, including:
+
+- Study notes generation
+- Academic doubt solving
+- Practice question generation
+- Descriptive answer evaluation
+- Study planner generation
+- Viva question generation
+- Syllabus extraction and parsing
+- Mock exam generation
+- Mock exam evaluation
+- AI tutor conversations
+
+### AI reliability
+
+- Use the existing Gemini architecture.
+- Verify model names and API compatibility.
+- Verify primary and fallback models.
+- Implement bounded retries.
+- Implement exponential backoff with jitter where appropriate.
+- Respect provider retry instructions where possible.
+- Handle 429 RESOURCE_EXHAUSTED.
+- Handle 401 and 403.
+- Handle 400 invalid requests.
+- Handle 500, 502, 503 and transient errors.
+- Handle timeouts.
+- Handle malformed AI responses.
+- Handle empty responses.
+- Handle unexpected JSON structures.
+- Validate AI output before saving it.
+- Prevent infinite retries.
+- Prevent duplicate AI requests.
+- Prevent concurrent requests from unnecessarily exhausting quota.
+- Avoid generating excessive output.
+- Use appropriate token budgets.
+- Avoid unnecessary reasoning-token expenditure.
+- Use a suitable model for each task.
+- Implement fallback behavior that actually works.
+- Give users useful errors and recovery options.
+
+### AI cost and quota management
+
+Implement:
+
+- Request deduplication where appropriate.
+- Per-user AI request limits.
+- Server-side limits.
+- Concurrency control.
+- Retry budgets.
+- Clear quota error handling.
+- Graceful degradation when AI is unavailable.
+- Avoid automatic repeated generation when a user refreshes.
+- Avoid firing multiple AI requests from a single click.
+- Prevent duplicate exam generation.
+- Prevent repeated submissions from triggering repeated AI evaluation.
+
+Do not expose Gemini API keys in frontend code.
+
+### AI output correctness
+
+AI-generated material should:
+
+- Be relevant to the selected subject and syllabus.
+- Follow the requested difficulty.
+- Follow the requested question type.
+- Avoid duplicate questions.
+- Include answers and explanations where requested.
+- Avoid hallucinating syllabus content unnecessarily.
+- Use the uploaded syllabus as the primary source when applicable.
+- Clearly indicate when an AI answer may need verification.
+- Be validated before displaying or storing.
+
+---
+
+## 7. SYLLABUS UPLOAD AND DOCUMENT PROCESSING
+
+Fully test syllabus upload and parsing.
+
+Support only the formats the application is designed to support, and make those formats clear to users.
+
+Test:
+
+- Valid PDFs.
+- Valid DOCX files.
+- Valid images, if supported.
+- Empty files.
+- Corrupted files.
+- Unsupported file formats.
+- Incorrect MIME types.
+- Files with misleading extensions.
+- Oversized files.
+- Malformed PDFs.
+- Password-protected files.
+- Files with no extractable text.
+- Documents with complex layouts.
+- Multiple subjects in one document.
+- Missing unit numbers.
+- Missing topic titles.
+- Duplicate topics.
+
+Implement:
+
+- File signature verification.
+- MIME and extension validation.
+- Upload limits.
+- Memory protection.
+- Safe parsing.
+- Parsing timeouts.
+- Proper cleanup.
+- Useful validation messages.
+- Retry or recovery options.
+- Preview before saving syllabus information.
+
+Do not silently discard extracted syllabus information.
+
+Ensure the upload process works end-to-end:
+
+Upload → Validate → Extract → Parse → Validate Parsed Structure → Preview → Edit → Save → Database → Subject Workspace.
+
+---
+
+## 8. COMPLETE FEATURE-BY-FEATURE FUNCTIONALITY
+
+Test and repair every existing feature.
+
+### Authentication and onboarding
+
+- Google sign-in
+- Logout
+- Session restoration
+- Profile loading
+- Onboarding
+- Profile editing
+- Theme preferences
+- Academic profile
+- Daily study goal
+- Error and loading states
+
+### Dashboard
+
+- Student welcome
+- Subject summaries
+- Today's study plan
+- Upcoming exams
+- Progress metrics
+- Streaks
+- Study goals
+- Recent activity
+- Quick actions
+- Notifications
+
+Ensure metrics use real database information and do not display fake or hardcoded statistics.
+
+### Subjects
+
+- Add subjects
+- Edit subjects
+- Delete subjects safely
+- Subject details
+- Exam dates
+- Difficulty
+- Credits
+- Units
+- Chapters
+- Topics
+- Syllabus mapping
+- Subject-specific study materials
+
+### Syllabus upload
+
+Verify the complete upload-to-database flow described above.
+
+### Study notes
+
+- Generate notes.
+- Regenerate notes.
+- Save notes.
+- Retrieve saved notes.
+- Edit notes where supported.
+- Delete notes.
+- Search notes.
+- Filter notes.
+- Display formatting correctly.
+- Prevent duplicate records.
+- Handle AI quota failures.
+- Handle empty output.
+
+### Question bank
+
+- Generate practice questions.
+- MCQs.
+- Short answers.
+- Long answers.
+- Descriptive questions.
+- Mixed question types.
+- Difficulty selection.
+- Topic selection.
+- Answer keys.
+- Explanations.
+- Save questions.
+- Remove questions.
+- Search and filter.
+- Avoid duplicate questions.
+
+### Mock exams
+
+Test the entire workflow:
+
+Create Exam → Select Subject → Select Topics → Select Difficulty → Select Question Types → Generate → Start Exam → Answer Questions → Navigate → Save Progress → Submit → Evaluate → Calculate Score → Display Results → Review Answers → Store History.
+
+Verify:
+
+- Timer accuracy.
+- Timer persistence.
+- Exam navigation.
+- Previous/next buttons.
+- Question numbering.
+- Answer persistence.
+- Mark for review.
+- Unanswered questions.
+- Auto-submit behavior.
+- Manual submission.
+- Duplicate submissions.
+- Refresh recovery.
+- Score calculations.
+- Objective evaluation.
+- Descriptive evaluation.
+- Result history.
+- Review mode.
+
+Never allow a student to change their submitted answers to manipulate the score.
+
+### AI tutor
+
+- Send a question.
+- Receive an answer.
+- Maintain conversation context.
+- Save conversations.
+- Load conversations.
+- Delete conversations.
+- Handle empty messages.
+- Handle repeated submissions.
+- Handle network failures.
+- Handle quota exhaustion.
+- Display readable responses.
+- Allow useful follow-up questions.
+- Ensure the tutor is contextually aware of the student's selected subject when appropriate.
+
+### Study planner
+
+- Generate a study schedule.
+- Respect daily study goals.
+- Respect exam dates.
+- Prioritize weaker topics.
+- Include breaks.
+- Avoid unrealistic schedules.
+- Save the planner.
+- Edit tasks.
+- Complete tasks.
+- Recalculate progress.
+- Regenerate plans without deleting completed work unnecessarily.
+
+### Viva preparation
+
+- Generate viva questions.
+- Display short answers.
+- Display detailed explanations.
+- Display follow-up questions.
+- Display practical concepts.
+- Save sessions.
+- Practice questions.
+- Track completed practice where supported.
+
+### Analytics
+
+Ensure analytics reflect real data.
+
+Check:
+
+- Accuracy.
+- Progress calculations.
+- Completion percentages.
+- Study-time metrics.
+- Exam performance.
+- Subject-level metrics.
+- Trends.
+- Empty states.
+- Date ranges.
+
+### Notifications
+
+- Verify notification creation.
+- Verify notification ownership.
+- Verify read/unread behavior.
+- Verify clearing notifications.
+- Verify duplicates are prevented where applicable.
+
+### Account and settings
+
+- Profile update.
+- Theme switching.
+- Preference persistence.
+- Account-related actions.
+- Logout.
+- Responsive layouts.
+
+Every button, menu, form, navigation item, modal, tab, and action must be tested.
+
+Remove dead buttons and placeholder actions. If a feature is not implemented, clearly label it or implement it properly.
+
+---
+
+## 9. UI/UX REDESIGN — PREMIUM AI STUDY WORKSPACE
+
+Improve the current design without destroying existing functionality.
+
+Create a premium, modern AI-powered study platform.
+
+### Visual direction
+
+- Premium dark AI workspace.
+- Clean light theme.
+- Both themes must work correctly.
+- Professional academic identity.
+- Modern typography.
+- Consistent spacing.
+- Consistent color system.
+- Strong visual hierarchy.
+- Attractive but restrained gradients.
+- Subtle glass effects where appropriate.
+- Consistent rounded corners.
+- High-quality cards.
+- Modern icons.
+- Clear typography hierarchy.
+- Responsive layouts.
+- Excellent readability.
+
+Do not make the interface overcrowded.
+
+### Dashboard design
+
+Improve the dashboard to make studying more productive.
+
+Prioritize:
+
+- Today's study plan.
+- Upcoming internal exams.
+- Continue studying.
+- Quick access to AI tutor.
+- Weak topics.
+- Subject progress.
+- Study streak.
+- Today's goal.
+- Recent study materials.
+- Exam readiness.
+- Quick actions.
+
+Use real student data.
+
+Avoid unnecessary decorative widgets.
+
+### Navigation
+
+Create intuitive navigation.
+
+- Clear sidebar or responsive navigation.
+- Group related features.
+- Highlight current location.
+- Consistent page headers.
+- Breadcrumbs where helpful.
+- Mobile-friendly navigation.
+- Quick-access actions.
+- Avoid confusing navigation paths.
+
+### Subject workspace
+
+Create an organized workspace containing:
+
+- Subject overview.
+- Syllabus.
+- Units.
+- Topics.
+- Notes.
+- Questions.
+- Practice.
+- Mock exams.
+- Viva preparation.
+- Progress.
+
+The user should be able to navigate from subject to topic to study activity without unnecessary clicks.
+
+### Forms
+
+- Clear labels.
+- Inline validation.
+- Helpful error messages.
+- Appropriate defaults.
+- Disable submission when invalid.
+- Prevent accidental duplicate submissions.
+- Loading feedback.
+- Success feedback.
+- Accessible controls.
+
+### Empty states
+
+Every empty page should guide the user toward the next useful action.
+
+Examples:
+
+- No subjects → Add subject or upload syllabus.
+- No notes → Generate notes.
+- No exams → Create a mock exam.
+- No planner → Generate study plan.
+- No questions → Generate practice questions.
+
+---
+
+## 10. ANIMATIONS AND INTERACTIONS
+
+Make the website feel modern, responsive, and polished.
+
+Use Motion appropriately.
+
+Implement meaningful, lightweight animations:
+
+- Page transitions.
+- Sidebar transitions.
+- Card entrance animations.
+- Staggered dashboard cards.
+- Button feedback.
+- Hover states.
+- Modal transitions.
+- Dropdown transitions.
+- Tab transitions.
+- Progress animations.
+- Skeleton loading.
+- Exam timer transitions.
+- Toast notifications.
+- Animated progress indicators.
+- Smooth theme transitions.
+- Subtle background effects.
+- Loading states for AI generation.
+
+Animation guidelines:
+
+- Do not overanimate.
+- Do not delay user actions.
+- Do not animate large areas unnecessarily.
+- Avoid animation that causes performance problems.
+- Use reduced-motion preferences.
+- Maintain accessibility.
+- Ensure animation works on mobile.
+- Avoid distracting effects during exam sessions.
+- Use transitions to provide feedback, not decoration alone.
+
+---
+
+## 11. PRODUCTIVITY IMPROVEMENTS
+
+Make the platform genuinely more useful for exam preparation.
+
+Add or improve functionality only when it integrates correctly with the existing application.
+
+Potential improvements:
+
+- Continue where I left off.
+- Quick study action.
+- Study session timer.
+- Focus mode.
+- Today's task checklist.
+- Exam countdown.
+- Weak-topic identification.
+- Revision recommendations.
+- Progress tracking.
+- Study streak.
+- Smart reminders where supported.
+- Search across notes and subjects.
+- Recent activity.
+- Study priority suggestions.
+- Quick notes.
+- Question bookmarking.
+- Question retry.
+- Incorrect-answer review.
+- Spaced revision suggestions.
+- Exam readiness indicator.
+
+Do not add features that merely look attractive but have no functional value.
+
+Prioritize features that save the student time.
+
+---
+
+## 12. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+Test the website at:
+
+- Mobile: 360px to 430px.
+- Tablet: 768px.
+- Laptop: 1024px.
+- Desktop: 1366px.
+- Large desktop: 1920px.
+
+Fix:
+
+- Horizontal overflow.
+- Broken grids.
+- Overlapping text.
+- Unusable sidebar.
+- Tiny buttons.
+- Inaccessible controls.
+- Poor modal sizing.
+- Broken tables.
+- Form layout issues.
+
+Accessibility:
+
+- Keyboard navigation.
+- Focus indicators.
+- Labels.
+- ARIA where needed.
+- Screen-reader-friendly controls.
+- Contrast.
+- Reduced-motion support.
+- Logical headings.
+- Accessible dialogs.
+
+---
+
+## 13. FRONTEND BUGS AND STATE MANAGEMENT
+
+Inspect the frontend for:
+
+- Incorrect React state.
+- Race conditions.
+- Stale state.
+- Duplicate API calls.
+- Incorrect useEffect dependencies.
+- Memory leaks.
+- Missing cleanup.
+- Incorrect loading states.
+- Unhandled promises.
+- Unhandled errors.
+- Invalid navigation.
+- Broken route guards.
+- Inconsistent data.
+- Unnecessary rerenders.
+- Incorrect optimistic updates.
+- Data disappearing after refresh.
+- Incorrect form reset behavior.
+
+Use appropriate state management and caching.
+
+Avoid rewriting everything unnecessarily.
+
+Ensure all API requests:
+
+- Use the correct authentication token.
+- Handle errors consistently.
+- Handle expired sessions.
+- Handle invalid JSON.
+- Handle server errors.
+- Handle timeouts.
+- Handle offline conditions when practical.
+
+---
+
+## 14. BACKEND API AUDIT
+
+Inspect every Express API endpoint.
+
+For each endpoint, verify:
+
+- Correct HTTP method.
+- Authentication requirement.
+- Authorization requirement.
+- Input schema.
+- Validation.
+- Ownership checks.
+- Database logic.
+- Error handling.
+- Rate limiting.
+- Response format.
+- Status code.
+- Logging.
+- Concurrency behavior.
+
+Ensure the API does not:
+
+- Trust client IDs.
+- Expose other users' data.
+- Expose secrets.
+- Return unnecessary database data.
+- Execute duplicate AI operations.
+- Save incomplete data.
+- Allow unauthorized updates.
+- Allow unauthorized deletion.
+
+Create consistent API error handling.
+
+Use appropriate status codes.
+
+Avoid returning HTML errors to API requests.
+
+---
+
+## 15. PERFORMANCE OPTIMIZATION
+
+Improve performance without sacrificing reliability.
+
+Inspect:
+
+- Bundle size.
+- Large components.
+- Unnecessary React renders.
+- API request duplication.
+- Database query performance.
+- Slow page transitions.
+- AI response latency.
+- Large uploaded files.
+- Memory usage.
+- Caching opportunities.
+- Lazy loading.
+- Code splitting.
+
+Use lazy loading for appropriate routes.
+
+Optimize images.
+
+Do not introduce complex caching that causes stale or incorrect student data.
+
+---
+
+## 16. TESTING — DO NOT SKIP
+
+Run all available checks.
+
+### Build checks
+
+Run:
+
+- npm install or the appropriate dependency installation.
+- npm run lint.
+- npm run build.
+- Any additional type checks.
+- Tests.
+
+Fix all errors.
+
+### Functional testing
+
+Test each feature manually or using automated tests.
+
+### API testing
+
+Test:
+
+- Successful requests.
+- Missing authentication.
+- Invalid authentication.
+- Unauthorized access.
+- Invalid inputs.
+- Missing resources.
+- Database failures.
+- AI failures.
+- Rate limits.
+- Duplicate requests.
+
+### Security testing
+
+Test:
+
+- Cross-user access.
+- ID manipulation.
+- Invalid tokens.
+- Expired tokens.
+- Injection attempts.
+- Malformed requests.
+- Oversized requests.
+- Unsafe file uploads.
+- Unauthorized delete operations.
+- Unauthorized updates.
+
+### Exam testing
+
+Test the full exam workflow from generation to result review.
+
+### AI testing
+
+Test:
+
+- Successful generation.
+- Empty response.
+- Invalid JSON.
+- Quota exhaustion.
+- Fallback model.
+- Timeout.
+- Retry.
+- Duplicate request.
+- Concurrent request.
+- Unexpected output.
+
+### UI testing
+
+Test:
+
+- Every route.
+- Every major button.
+- Every modal.
+- Every form.
+- Dark mode.
+- Light mode.
+- Mobile layout.
+- Loading state.
+- Empty state.
+- Error state.
+- Success state.
+
+Do not say “all tests passed” if only the TypeScript build was run.
+
+---
+
+## 17. DEPLOYMENT AND ENVIRONMENT CONFIGURATION
+
+Inspect deployment readiness.
+
+Verify:
+
+- Production build.
+- Server startup.
+- Port configuration.
+- Database connection.
+- Firebase configuration.
+- Gemini API configuration.
+- Environment variables.
+- Production CORS.
+- Static asset handling.
+- Health endpoint.
+- Error handling.
+- Database migrations.
+- Logging.
+- Shutdown handling.
+- Hosting compatibility.
+
+Maintain a clean .env.example.
+
+Never place real secrets in:
+
+- Source code.
+- Git commits.
+- Frontend environment variables.
+- Public logs.
+- README files.
+
+Document exactly which secrets belong in the deployment provider's environment settings.
+
+Ensure the application does not depend on localhost in production.
+
+---
+
+## 18. CODE QUALITY
+
+Improve code quality while preserving working features.
+
+- Remove unused code safely.
+- Fix TypeScript errors.
+- Avoid any where possible.
+- Avoid duplicated logic.
+- Use reusable components.
+- Use reusable validation.
+- Use reusable error handling.
+- Keep API and database code organized.
+- Keep components maintainable.
+- Avoid overly large files where refactoring is beneficial.
+- Follow consistent naming.
+- Avoid unnecessary dependencies.
+- Fix console errors and warnings.
+- Fix React key warnings.
+- Fix accessibility warnings.
+
+Do not perform risky massive refactoring when a smaller fix is safer.
+
+---
+
+## 19. IMPLEMENTATION RULES
+
+Follow these rules strictly:
+
+1. Work on the existing project.
+2. Do not create a separate demo website.
+3. Do not replace the existing project with a template.
+4. Do not remove working features.
+5. Do not change database architecture without justification.
+6. Do not delete existing user data.
+7. Do not hardcode fake data into the real dashboard.
+8. Do not hardcode API keys.
+9. Do not leave TODOs for critical functionality.
+10. Do not leave placeholder buttons.
+11. Do not silently ignore errors.
+12. Do not claim fixes without verification.
+13. Fix the underlying cause, not just the visible symptom.
+14. Prefer secure defaults.
+15. Keep the application usable while fixing bugs.
+16. Make changes in logical phases.
+17. Verify each phase before moving to the next.
+18. When a third-party API cannot be tested because credentials or quota are unavailable, clearly state the limitation and test the failure behavior instead.
+19. Never fake a successful API result.
+20. Do not destroy or reset the production database.
+
+---
+
+## 20. REQUIRED WORKFLOW
+
+### Phase 1 — Audit
+
+Inspect the whole codebase and create a prioritized issue list.
+
+### Phase 2 — Critical bugs
+
+Fix:
+
+- Build errors.
+- Authentication failures.
+- Broken APIs.
+- Database errors.
+- Data ownership vulnerabilities.
+- AI service errors.
+- Broken file uploads.
+- Broken exam submissions.
+- Major frontend bugs.
+
+### Phase 3 — Security
+
+Implement and verify security improvements.
+
+### Phase 4 — Backend reliability
+
+Fix APIs, validation, database handling, concurrency, error handling, and rate limiting.
+
+### Phase 5 — AI reliability
+
+Fix AI retries, fallback behavior, output validation, request deduplication, quotas, and failure states.
+
+### Phase 6 — Feature completion
+
+Verify all major modules work end-to-end.
+
+### Phase 7 — UI/UX
+
+Improve design, navigation, dashboard, workspace, responsive layouts, and empty/error/loading states.
+
+### Phase 8 — Animation
+
+Implement polished, lightweight, accessible animations.
+
+### Phase 9 — Productivity
+
+Improve workflows, revision, study planning, exam preparation, and study progress.
+
+### Phase 10 — Testing
+
+Run build, lint, functional, security, API, and responsive checks.
+
+### Phase 11 — Deployment readiness
+
+Verify environment configuration, startup, production build, database connectivity, and deployment configuration.
+
+### Phase 12 — Final report
+
+Provide an accurate report of what was actually completed.
+
+---
+
+## 21. FINAL REPORT FORMAT
+
+At the end, provide:
+
+### A. Overall status
+
+- Application health.
+- Build status.
+- TypeScript status.
+- Test status.
+- Deployment readiness.
+
+### B. Bugs found
+
+For every major bug:
+
+- File.
+- Problem.
+- Root cause.
+- Fix applied.
+- Verification.
+
+### C. Security fixes
+
+List actual security fixes and their verification.
+
+### D. Features verified
+
+Use a table:
+
+| Feature | Status | Test performed | Result |
+|---|---|---|---|
+
+### E. UI/UX improvements
+
+Explain actual changes made.
+
+### F. Animation improvements
+
+List implemented animations and accessibility considerations.
+
+### G. Performance improvements
+
+List measured or verified improvements. Do not invent metrics.
+
+### H. Files changed
+
+List files created, modified, and removed. Explain important changes.
+
+### I. Remaining issues
+
+List anything that could not be fixed or verified.
+
+### J. Deployment instructions
+
+Provide exact deployment steps and environment variable names, without revealing secret values.
+
+### K. Final verification
+
+Include the actual results of:
+
+- TypeScript check.
+- Lint.
+- Production build.
+- Automated tests.
+- Functional tests.
+- Security tests.
+- Deployment checks.
+
+---
+
+## FINAL DIRECTIVE
+
+Begin by auditing the existing project files. Then directly implement the necessary fixes and improvements in the codebase.
+
+Do not stop after producing an audit report.
+
+Do not stop after improving the UI.
+
+Do not stop after the build succeeds.
+
+Continue through fixing, testing, verification, and deployment readiness.
+
+My ultimate goal is a secure, polished, highly productive, animated, fully functional Internal Exam Preparation Platform where students can upload their syllabus, generate notes, practice questions, study with an AI tutor, create mock exams, prepare for viva, track progress, and plan their study schedule without broken workflows or confusing errors.
+
+Make the best engineering decisions, preserve existing working functionality, and be honest about what is verified and what is not.
+
+**Start with the audit, then execute the work.**

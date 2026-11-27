@@ -1,0 +1,6 @@
+{
+  "name": "StudyAI",
+  "description": "AI-powered internal examination preparation platform that transforms academic syllabi into structured notes, question banks, mock exams, viva preparation, and personalized study plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
